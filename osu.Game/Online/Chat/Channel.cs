@@ -35,6 +35,8 @@ namespace osu.Game.Online.Chat
             }
         }
 
+        public APIUser User { get; init; }
+
         /// <summary>
         /// Contains all the messages send in the channel.
         /// </summary>
@@ -123,6 +125,7 @@ namespace osu.Game.Online.Chat
         {
             Type = ChannelType.PM;
             Users.Add(user);
+            User = user;
             Name = user.Username;
         }
 

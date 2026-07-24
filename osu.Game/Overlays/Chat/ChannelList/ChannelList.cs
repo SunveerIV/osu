@@ -8,6 +8,7 @@ using osu.Framework.Allocation;
 using osu.Framework.Extensions.LocalisationExtensions;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
+using osu.Framework.Graphics.Cursor;
 using osu.Framework.Graphics.Shapes;
 using osu.Framework.Graphics.Sprites;
 using osu.Framework.Graphics.UserInterface;
@@ -17,14 +18,15 @@ using osu.Game.Graphics;
 using osu.Game.Graphics.Containers;
 using osu.Game.Graphics.Sprites;
 using osu.Game.Graphics.UserInterface;
+using osu.Game.Localisation;
 using osu.Game.Online.Chat;
 using osu.Game.Overlays.Chat.Listing;
-using osu.Game.Resources.Localisation.Web;
 using osuTK;
+using ChatStrings = osu.Game.Resources.Localisation.Web.ChatStrings;
 
 namespace osu.Game.Overlays.Chat.ChannelList
 {
-    public partial class ChannelList : Container
+    public partial class ChannelList : Container, IHasContextMenu
     {
         public Action<Channel>? OnRequestSelect;
         public Action<Channel>? OnRequestLeave;
@@ -48,6 +50,16 @@ namespace osu.Game.Overlays.Chat.ChannelList
 
         private ChannelListItem selector = null!;
         private TextBox searchTextBox = null!;
+
+        public MenuItem[]? ContextMenuItems
+        {
+            get
+            {
+                List<MenuItem> menuItems = new List<MenuItem>();
+                menuItems.Add(new OsuMenuItem(UserInterfaceStrings.AlwaysSeasonalBackground, MenuItemType.Highlighted, null));
+                return menuItems.ToArray();
+            }
+        }
 
         [BackgroundDependencyLoader]
         private void load(OverlayColourProvider colourProvider)

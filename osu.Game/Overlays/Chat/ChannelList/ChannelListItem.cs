@@ -8,12 +8,16 @@ using osu.Framework.Allocation;
 using osu.Framework.Bindables;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
+using osu.Framework.Graphics.Cursor;
 using osu.Framework.Graphics.Shapes;
+using osu.Framework.Graphics.UserInterface;
 using osu.Framework.Input.Events;
 using osu.Framework.Localisation;
 using osu.Game.Graphics;
 using osu.Game.Graphics.Containers;
 using osu.Game.Graphics.Sprites;
+using osu.Game.Graphics.UserInterface;
+using osu.Game.Localisation;
 using osu.Game.Online.Chat;
 using osu.Game.Overlays.Chat.Listing;
 using osu.Game.Users.Drawables;
@@ -22,7 +26,7 @@ using osuTK.Input;
 
 namespace osu.Game.Overlays.Chat.ChannelList
 {
-    public partial class ChannelListItem : OsuClickableContainer, IFilterable
+    public partial class ChannelListItem : OsuClickableContainer, IFilterable, IHasContextMenu
     {
         public event Action<Channel>? OnRequestSelect;
 
@@ -202,6 +206,16 @@ namespace osu.Game.Overlays.Chat.ChannelList
         }
 
         private bool isSelector => Channel is ChannelListing.ChannelListingChannel;
+
+        public MenuItem[]? ContextMenuItems
+        {
+            get
+            {
+                List<MenuItem> menuItems = new List<MenuItem>();
+                menuItems.Add(new OsuMenuItem(UserInterfaceStrings.AlwaysSeasonalBackground, MenuItemType.Highlighted, null));
+                return menuItems.ToArray();
+            }
+        }
 
         #region Filtering support
 
