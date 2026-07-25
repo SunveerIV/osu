@@ -14,8 +14,10 @@ using osu.Framework.Localisation;
 using osu.Game.Beatmaps;
 using osu.Game.Graphics;
 using osu.Game.Graphics.Sprites;
+using osu.Game.Online.API;
 using osu.Game.Online.API.Requests.Responses;
 using osu.Game.Online.Leaderboards;
+using osu.Game.Overlays.Profile.Sections.Recent;
 using osu.Game.Resources.Localisation.Web;
 using osu.Game.Rulesets;
 using osu.Game.Rulesets.Mods;
@@ -34,8 +36,16 @@ namespace osu.Game.Overlays.Profile.Sections.Ranks
 
         protected readonly SoloScoreInfo Score;
 
+        private RulesetStore rulesetStore = null!;
+
+        [Resolved]
+        private OsuGame songSelect { get; set; } = null!;
+
         [Resolved]
         private OsuColour colours { get; set; } = null!;
+
+        [Resolved]
+        private IAPIProvider api { get; set; } = null!;
 
         [Resolved]
         private OverlayColourProvider colourProvider { get; set; } = null!;
@@ -51,9 +61,12 @@ namespace osu.Game.Overlays.Profile.Sections.Ranks
         [BackgroundDependencyLoader]
         private void load(RulesetStore rulesets)
         {
+            rulesetStore = rulesets;
             var ruleset = rulesets.GetRuleset(Score.RulesetID)?.CreateInstance() ?? throw new InvalidOperationException($"Ruleset with ID of {Score.RulesetID} not found locally");
 
-            AddInternal(new ProfileItemContainer
+
+
+            AddInternal(new ScoreItemContainer(Score)
             {
                 Children = new Drawable[]
                 {
@@ -196,6 +209,42 @@ namespace osu.Game.Overlays.Profile.Sections.Ranks
                 }
             });
         }
+
+        /*protected override bool OnMouseDown(MouseDownEvent e)
+        {
+            if (e.Button == MouseButton.Right)
+            {
+                ScoreInfo sf = Score.ToScoreInfo(rulesetStore);
+                Console.WriteLine($"Artist: {sf.BeatmapInfo?.BeatmapSet?.Metadata.Artist}");
+                Console.WriteLine($"Replay: {sf.HasOnlineReplay}");
+                Console.WriteLine($"ID: {sf.ID}");
+
+                //new ReplayDownloadButton(Score.ToScoreInfo(rulesetStore)).showReplay();
+                if (sf.HasOnlineReplay)
+                {
+                    //songSelect.PresentScore(sf);
+                }
+
+                /*APIRequest req = new PinScoreRequest(Score.OnlineID);
+
+                Console.WriteLine(req.CompletionState);
+
+                req.Success += () =>
+                {
+                    Console.WriteLine("success");
+                };
+
+                req.Failure += e =>
+                {
+                    Console.WriteLine("failure");
+                };
+
+                api.Queue(req);#1#
+
+            }
+
+            return base.OnMouseDown(e);
+        }*/
 
         protected virtual Drawable CreateRightContent() => CreateDrawableAccuracy();
 
