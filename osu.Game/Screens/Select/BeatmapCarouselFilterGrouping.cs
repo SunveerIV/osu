@@ -3,6 +3,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -267,7 +268,7 @@ namespace osu.Game.Screens.Select
 
             return groups.Values
                          .OrderBy(g => g.Group!.Order)
-                         .ThenBy(g => g.Group!.Title.ToString())
+                         .ThenBy(g => g.Group!.Title.ToString().ToLower(CultureInfo.CurrentCulture))
                          .ToList();
         }
 
