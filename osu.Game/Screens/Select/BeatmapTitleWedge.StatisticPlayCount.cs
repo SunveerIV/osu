@@ -50,7 +50,7 @@ namespace osu.Game.Screens.Select
 
             ITooltip<Data> IHasCustomTooltip<Data>.GetCustomTooltip() => new PlayCountTooltip(colourProvider);
 
-            public record Data(int Total, int User);
+            public record Data(int Total, int User/*, DateTimeOffset lastPlayedDate*/);
 
             private partial class PlayCountTooltip : VisibilityContainer, ITooltip<Data>
             {
